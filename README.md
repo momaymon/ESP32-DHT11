@@ -17,7 +17,10 @@
 
 ### 🛒 ซื้ออุปกรณ์
 
-- เซนเซอร์ DHT11: [Globalbyte — DHT11 Sensor for Arduino / ESP32](https://globalbyteshop.com/products/dht11-sensor-for-arduino-esp32)
+| อุปกรณ์ | ซื้อได้ที่ |
+| --- | --- |
+| ESP32 (WiFi, USB Type-C) | [Globalbyte — ESP32 WiFi USB Type-C Board](https://globalbyteshop.com/products/esp32-wifi-usb-type-c-board) |
+| DHT11 | [Globalbyte — DHT11 Sensor for Arduino / ESP32](https://globalbyteshop.com/products/dht11-sensor-for-arduino-esp32) |
 
 ## ติดตั้ง
 
