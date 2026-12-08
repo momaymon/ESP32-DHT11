@@ -32,6 +32,7 @@ float temperature = NAN;
 float humidity    = NAN;
 unsigned long lastRead = 0;
 unsigned long lastOk   = 0;
+bool wifiWasConnected  = false;  // ไว้จับจังหวะที่ WiFi เพิ่งต่อได้
 
 // ================== เซนเซอร์ ==================
 void readSensor() {
@@ -80,6 +81,11 @@ void handleApi() {
 }
 
 // ================== WiFi ==================
+void printWebAddress() {
+  Serial.print("ต่อ WiFi แล้ว เปิดดูได้ที่ http://");
+  Serial.println(WiFi.localIP());
+}
+
 void connectWiFi() {
   WiFi.mode(WIFI_STA);
   WiFi.begin(WIFI_SSID, WIFI_PASS);
@@ -91,8 +97,8 @@ void connectWiFi() {
   }
   Serial.println();
   if (WiFi.status() == WL_CONNECTED) {
-    Serial.print("ต่อ WiFi แล้ว เปิดดูได้ที่ http://");
-    Serial.println(WiFi.localIP());
+    wifiWasConnected = true;
+    printWebAddress();
   } else {
     Serial.println("ต่อ WiFi ไม่ได้ — ยังดูค่าใน Serial Monitor ได้ (จะลองใหม่อัตโนมัติ)");
   }
@@ -116,8 +122,13 @@ void loop() {
     readSensor();
   }
 
+  // ต่อได้ทีหลังหรือหลุดแล้วต่อกลับ ให้พิมพ์ IP อีกครั้ง (อาจเปลี่ยนจากเดิม)
+  bool connected = WiFi.status() == WL_CONNECTED;
+  if (connected && !wifiWasConnected) printWebAddress();
+  wifiWasConnected = connected;
+
   static unsigned long lastWiFiTry = 0;
-  if (WiFi.status() != WL_CONNECTED && millis() - lastWiFiTry > 30000) {
+  if (!connected && millis() - lastWiFiTry > 30000) {
     lastWiFiTry = millis();
     WiFi.reconnect();
   }
